@@ -1,0 +1,63 @@
+
+================================================================
+1. LOAD DATA
+================================================================
+Loaded 284,807 rows x 31 columns
+
+================================================================
+2. EXPLORATORY DATA ANALYSIS
+================================================================
+Transactions      : 284,807
+Fraud transactions: 492  (0.173%)
+Missing values    : 0
+Average amount    : legit $88.29 | fraud $122.21
+
+================================================================
+3-4. STRATIFIED TRAIN / TEST SPLIT
+================================================================
+train     : 170,883 rows | 295 frauds (0.173%)
+validation:  56,962 rows |  99 frauds (0.174%)
+test      :  56,962 rows |  98 frauds (0.172%)
+
+================================================================
+BASELINE: A MODEL THAT ALWAYS SAYS 'LEGIT'
+================================================================
+Accuracy: 99.83%   |   Fraud caught (recall): 0%
+-> impressive accuracy, but it misses EVERY fraud. Accuracy is the wrong metric here.
+
+================================================================
+5-6. TRAIN A RANDOM FOREST (class_weight handles the imbalance)
+================================================================
+Model trained: 60 trees
+
+================================================================
+7. CHOOSE THE DECISION THRESHOLD ON VALIDATION DATA
+================================================================
+Best validation F1 = 0.817 at threshold 0.35
+
+================================================================
+8. FINAL EVALUATION ON UNSEEN TEST DATA
+================================================================
+Confusion matrix (rows = actual, columns = predicted):
+              pred legit   pred fraud
+actual legit      56,848           16
+actual fraud          17           81
+
+Accuracy : 99.94%   (misleading on its own!)
+Precision: 83.5%   (of the alerts, how many were real fraud)
+Recall   : 82.7%   (of all frauds, how many we caught)
+F1-score : 83.1%   (balance of precision and recall)
+PR-AUC   : 0.847   ROC-AUC: 0.957
+
+================================================================
+SAMPLE TRANSACTION PREDICTIONS
+================================================================
+legit | amount $   74.99 | fraud probability   0.0% | APPROVED
+fraud | amount $    1.00 | fraud probability  98.3% | FRAUD DETECTED
+
+Done in 35s.  Note: results describe THIS dataset and split; they are not a guarantee of real-world fraud detection performance.
+Metrics saved to results.json
+
+real	0m40.728s
+user	0m35.287s
+sys	0m0.494s

@@ -1,0 +1,36 @@
+{
+  "dataset_rows": 284807,
+  "dataset_frauds": 492,
+  "fraud_pct": 0.1727485630620034,
+  "test_rows": 56962,
+  "test_frauds": 98,
+  "threshold": 0.35,
+  "lazy_accuracy": 0.9982795547909132,
+  "lazy_recall": 0.0,
+  "accuracy": 0.999420666409185,
+  "precision": 0.8350515463917526,
+  "recall": 0.826530612244898,
+  "f1": 0.8307692307692308,
+  "roc_auc": 0.956932329769274,
+  "pr_auc": 0.8481123369082046,
+  "tn": 56848,
+  "fp": 16,
+  "fn": 17,
+  "tp": 81,
+  "samples": [
+    {
+      "kind": "legit",
+      "amount": 74.99,
+      "proba": 0.0,
+      "verdict": "APPROVED",
+      "row_index": 22852
+    },
+    {
+      "kind": "fraud",
+      "amount": 1.0,
+      "proba": 0.9831754540359487,
+      "verdict": "FRAUD DETECTED",
+      "row_index": 143728
+    }
+  ]
+}
